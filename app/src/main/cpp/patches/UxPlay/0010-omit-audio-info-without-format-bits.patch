@@ -1,0 +1,6 @@
+--- a/lib/raop_handlers.h
++++ b/lib/raop_handlers.h
+@@ -170,0 +171 @@
++    if ((features >> 18) & 0xF) {   /* no audio format bits: video-only receiver */
+@@ -213,0 +215 @@
++    }

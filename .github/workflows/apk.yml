@@ -1,7 +1,7 @@
 name: Build Fire TV color fix
 on:
   push:
-    branches: [main]
+    branches: [main, call]
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,6 +25,6 @@ jobs:
           "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2" dump badging a.apk | grep -E "^package|sdkVersion|native-code|leanback|application-label:"
       - uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.run_number }}
-          name: Fire TV color fix ${{ github.run_number }}
+          tag_name: ${{ github.ref_name }}-${{ github.run_number }}
+          name: Fire TV ${{ github.ref_name }} ${{ github.run_number }}
           files: a.apk

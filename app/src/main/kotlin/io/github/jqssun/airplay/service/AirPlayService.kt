@@ -420,6 +420,9 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
         NativeBridge.nativeSetLang(nativeHandle, ConfigurationCompat.getLocales(resources.configuration).toLanguageTags().replace(',', ':'))
         NativeBridge.nativeSetFeature(nativeHandle, NativeBridge.FT_MIRROR, advertiseMirroring)
         NativeBridge.nativeSetFeature(nativeHandle, NativeBridge.FT_AUDIO, advertiseAudio)
+        if (!advertiseAudio && prefs[Prefs.STRIP_AUDIO_INFO]) {
+            for (bit in 18..21) NativeBridge.nativeSetFeature(nativeHandle, bit, false)
+        }
         NativeBridge.nativeSetPlist(nativeHandle, "maxFPS", maxFps)
         NativeBridge.nativeSetPlist(nativeHandle, "overscanned", if (overscanned) 1 else 0)
         if (audioLatencyMs >= 0) {
@@ -1032,7 +1035,12 @@ class AirPlayService : LifecycleService(), RaopCallbackHandler, LogListener {
             for (iface in interfaces) {
                 if (iface.name.startsWith("wlan") || iface.name.startsWith("eth")) {
                     val mac = iface.hardwareAddress
-                    if (isUsableMac(mac)) return mac!!
+                    // other receivers on this TV use the real MAC and advertise audio under it;
+                    // senders merge them by device id, so this app needs an id of its own
+                    if (isUsableMac(mac)) return mac!!.clone().also {
+                        it[0] = (it[0].toInt() or 0x02).toByte()
+                        it[5] = (it[5].toInt() xor 0x5A).toByte()
+                    }
                 }
             }
         } catch (e: Exception) {

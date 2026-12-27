@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.jqssun.airplay.colorfix"
+        applicationId = "io.github.jqssun.airplay.call"
         minSdk = 23
         targetSdk = 37
         versionCode = 36

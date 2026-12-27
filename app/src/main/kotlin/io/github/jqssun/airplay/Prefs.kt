@@ -72,8 +72,8 @@ object Prefs {
 
     fun forced(v: String) = when (v) { ON -> true; OFF -> false; else -> null }
 
-    val SERVER_NAME = str("server_name", "Fire TV 色修正版", restart = true)
-    val SERVER_PORT = int("server_port", 7000, 1..65535, restart = true)
+    val SERVER_NAME = str("server_name", "Fire TV 通話用", restart = true)
+    val SERVER_PORT = int("server_port", 17100, 1..65535, restart = true)
     val AUTO_START = bool("auto_start", true)
     val BOOT_AUTO_START = bool("boot_auto_start", true)
     val RUN_IN_BACKGROUND = bool("run_in_background", true)
@@ -100,6 +100,8 @@ object Prefs {
     val RESOLUTION = str("resolution", AUTO, restart = true) { it in setOf(AUTO, PORTRAIT, LANDSCAPE) || SIZE.matches(it) }
     val MAX_FPS = int("max_fps", 60, 1..Int.MAX_VALUE, restart = true)
     val OVERSCANNED = bool("overscanned", false, restart = true)
+    // also drops audio format bits and /info audio entries, for senders that still route sound here
+    val STRIP_AUDIO_INFO = bool("strip_audio_info", false, restart = true)
     val SWAP_CHROMA = bool("swap_chroma", true, restart = true)
     val REQUIRE_PIN = bool("require_pin", false, restart = true)
     val ALLOW_NEW_CONN = bool("allow_new_conn", true, restart = true)
@@ -112,7 +114,7 @@ object Prefs {
     val KEEP_SCREEN_ON = bool("keep_screen_on", true)
     val ADVERTISE_VIDEO = bool("advertise_video", true, restart = true)
     val ADVERTISE_MIRRORING = bool("advertise_mirroring", true, restart = true)
-    val ADVERTISE_AUDIO = bool("advertise_audio", true, restart = true)
+    val ADVERTISE_AUDIO = bool("advertise_audio", false, restart = true)
     val LAUNCH_ON_CONNECT = bool("launch_on_connect", true)
     val USB_ONLY = bool("usb_only", false, restart = true)
 }

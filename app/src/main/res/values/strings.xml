@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AirPlay 色修正版</string>
+    <string name="app_name">AirPlay 通話用</string>
 
     <!-- Notification -->
     <string name="notification_channel">AirPlay Service</string>
@@ -134,6 +134,8 @@
     <string name="setting_max_fps_placeholder">FPS</string>
     <string name="setting_swap_chroma">赤青の入れ替わりを直す</string>
     <string name="setting_swap_chroma_desc">AmazonがFire TVの不具合を直したらオフにする</string>
+    <string name="setting_strip_audio_info">音をもっと強く断る</string>
+    <string name="setting_strip_audio_info_desc">まだテレビから音が出るときだけオンにする</string>
     <string name="setting_overscanned">Overscanned</string>
     <string name="setting_overscanned_desc">Add pixel boundary for full-screen overscan displays</string>
     <string name="chip_custom">Custom</string>
