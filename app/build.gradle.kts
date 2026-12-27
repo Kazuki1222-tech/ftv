@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.jqssun.airplay"
+        applicationId = "io.github.jqssun.airplay.colorfix"
         minSdk = 23
         targetSdk = 37
         versionCode = 36
@@ -57,8 +57,8 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfigs.findByName("release")?.let { signingConfig = it }
-            ndk { abiFilters += allAbis }
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+            ndk { abiFilters += "armeabi-v7a" }
         }
         // debuggable build with HWASan (arm64) + UBSan in native code
         create("sanitize") {

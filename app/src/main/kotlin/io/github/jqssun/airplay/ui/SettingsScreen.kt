@@ -52,6 +52,7 @@ fun SettingsScreen(viewModel: MainViewModel) {
     val launchOnConnect by viewModel.pref(Prefs.LAUNCH_ON_CONNECT).collectAsState()
     val maxFps by viewModel.pref(Prefs.MAX_FPS).collectAsState()
     val overscanned by viewModel.pref(Prefs.OVERSCANNED).collectAsState()
+    val swapChroma by viewModel.pref(Prefs.SWAP_CHROMA).collectAsState()
     val requirePin by viewModel.pref(Prefs.REQUIRE_PIN).collectAsState()
     val allowNewConn by viewModel.pref(Prefs.ALLOW_NEW_CONN).collectAsState()
     val usbOnly by viewModel.pref(Prefs.USB_ONLY).collectAsState()
@@ -207,6 +208,13 @@ fun SettingsScreen(viewModel: MainViewModel) {
             description = stringResource(R.string.setting_overscanned_desc),
             checked = overscanned,
             onCheckedChange = { viewModel.set(Prefs.OVERSCANNED, it) }
+        )
+
+        SettingSwitch(
+            title = stringResource(R.string.setting_swap_chroma),
+            description = stringResource(R.string.setting_swap_chroma_desc),
+            checked = swapChroma,
+            onCheckedChange = { viewModel.set(Prefs.SWAP_CHROMA, it) }
         )
 
         SectionHeader(stringResource(R.string.section_decode))

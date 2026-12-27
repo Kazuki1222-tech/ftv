@@ -30,6 +30,9 @@ class VideoPipeline {
     private var aPos = 0
     private var aTex = 0
     private var uTexMatrix = 0
+    private var uSwap = 0
+    // undoes Cb/Cr swap done by broken Fire TV firmware when GPU samples decoder output
+    @Volatile var swapChroma = false
     private val texMatrix = FloatArray(16)
     private var hasFrame = false
 
@@ -152,6 +155,7 @@ class VideoPipeline {
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0)
         GLES20.glBindTexture(GLES11Ext.GL_TEXTURE_EXTERNAL_OES, oesTex)
         GLES20.glUniformMatrix4fv(uTexMatrix, 1, false, texMatrix, 0)
+        GLES20.glUniform1f(uSwap, if (swapChroma) 1f else 0f)
         GLES20.glEnableVertexAttribArray(aPos)
         GLES20.glVertexAttribPointer(aPos, 2, GLES20.GL_FLOAT, false, 0, POS)
         GLES20.glEnableVertexAttribArray(aTex)
@@ -167,6 +171,7 @@ class VideoPipeline {
         aPos = GLES20.glGetAttribLocation(program, "aPos")
         aTex = GLES20.glGetAttribLocation(program, "aTex")
         uTexMatrix = GLES20.glGetUniformLocation(program, "uTexMatrix")
+        uSwap = GLES20.glGetUniformLocation(program, "uSwap")
         val tex = IntArray(1)
         GLES20.glGenTextures(1, tex, 0)
         oesTex = tex[0]
@@ -243,8 +248,15 @@ class VideoPipeline {
             "precision mediump float;\n" +
             "varying vec2 vTex;\n" +
             "uniform samplerExternalOES sTex;\n" +
+            "uniform float uSwap;\n" +
             "void main() {\n" +
-            "  gl_FragColor = texture2D(sTex, vTex);\n" +
+            "  vec4 c = texture2D(sTex, vTex);\n" +
+            // BT.709: recover luma, then exchange blue and red difference signals
+            "  float y = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));\n" +
+            "  float cb = (c.r - y) / 1.5748;\n" +
+            "  float cr = (c.b - y) / 1.8556;\n" +
+            "  vec3 s = vec3(y + 1.5748 * cr, y - 0.1873 * cb - 0.4681 * cr, y + 1.8556 * cb);\n" +
+            "  gl_FragColor = vec4(mix(c.rgb, clamp(s, 0.0, 1.0), uSwap), c.a);\n" +
             "}\n"
     }
 }

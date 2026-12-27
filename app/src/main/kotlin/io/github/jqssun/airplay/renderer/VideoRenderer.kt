@@ -32,6 +32,9 @@ class VideoRenderer(ctx: Context) {
     @Volatile var framePacingJitterUs = 0L; private set
 
     var enforceSdr = true
+    var swapChroma: Boolean
+        get() = pipeline.swapChroma
+        set(v) { pipeline.swapChroma = v }
     var keyAllowFrameDrop = true
     var scheduledOutputBufferRelease = true
     var benchmarkLog = false
